@@ -1,1 +1,51 @@
-# luma-ADAS-software-for-self-driving-car
+# Luma: an autonomous driving stack, from scratch
+
+Self-driving software for **Luma**, a sedan-sized car with Ackermann steering, in **ROS 2 + Gazebo**.
+Every core algorithm is written by hand in Python and NumPy: no navigation, SLAM or tracking libraries.
+The same code is meant to run on a 1/10-scale RC car with a Jetson, for a first live demo on a university
+campus.
+
+*This repository shows what Luma does; the source code is private and available on request.*
+
+![Luma's live view: giving way to an oncoming car at a blind bend, next to a broken-down car](docs/live_view.png)
+
+*Luma's live view. Top left: the front camera with what she believes drawn on top (blue: her lane; boxes:
+what she tracks, with class, speed and distance). Right: the live map her lidar builds, her route and the
+safe path. Here she has pulled out round a broken-down car (orange, parked) at a blind bend, and waits for
+an oncoming car ("car or van", magenta) to move over.*
+
+## What it does
+
+| | |
+|---|---|
+| **Planning** | Hybrid A* with reversing (open areas); A* over a lane graph (roads); a Frenet-frame local planner that drives round obstacles, out into the oncoming lane when it's clear in time, and overtakes slow vehicles |
+| **Control** | Pure Pursuit with cusps and reversing; a speed profile aware of the steering actuator's limits; automatic emergency braking on the swept braking arc |
+| **Localization** | Particle filter on lidar + wheel odometry (~0.1 m mean error), with lost detection |
+| **Mapping** | 2D lidar SLAM (coarse-to-fine scan matching, log-odds occupancy grid) and autonomous next-best-view exploration: she maps an unknown area by herself (< 0.1 m pose error) |
+| **Perception** | Multi-object lidar tracking: clustering, point-to-surface ICP, manoeuvre-adaptive Kalman filter, occlusion reasoning; 7 international road-user classes (car, van, bus, truck, motorcycle, bicycle, pedestrian) from size, shape and speed: ~97% right class or class group, ~0.1 m/s speed error |
+| **Prediction and behaviour** | Per-class prediction (along every lane branch, or a fan of directions for pedestrians); following (IDM), giving way in time, blind-bend rules; slower and more room near pedestrians and cyclists |
+| **Visualisation** | A live dashboard (camera overlays, live map, HUD) and RViz displays of the planned map, route, safe path and tracked objects |
+
+## Results (closed-loop simulation)
+
+- Road tour through all 5 junctions with 9 road users of every type: arrives on every seed tested, 0
+  emergency brakes, >= 0.67 m from moving vehicles and >= 1.3 m from pedestrians while moving.
+- Stress test with 10 road users moving at random (random size, heading and speed, sudden turns and stops):
+  **0 at-fault contacts** over 8 seeds.
+- Every change is checked on several random seeds and against an exact regression of the open-lot tests.
+
+![The road tour with traffic: driven path, planned routes, ways round obstacles, the other road users (purple); localization error, lane keeping and speed](docs/road_tour.png)
+
+## The worlds
+
+- **The lot** (60 x 40 m): walls and a box that is in no map; Luma finds it, brakes, re-plans round it,
+  backs out if needed. Or she maps the whole lot herself first, then drives on her own map.
+- **The roads** (100 x 80 m): a ring road with a crossroads, 5 junctions, two-lane roads, buildings,
+  a broken-down car at a blind bend, crates sticking into a lane, and traffic: a car, a van, a bus, a
+  truck, a motorcycle, a cyclist and pedestrians who cross at random.
+
+## Roadmap
+
+Done: the open lot, mapping, roads (lane graph, local planner), traffic and prediction, the live view,
+every kind of road user. Next: multimodal prediction with a risk field and a time-to-collision safety
+governor; left- or right-hand traffic and junction rules; camera perception (YOLO); the RC car.
