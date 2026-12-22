@@ -7,10 +7,7 @@ Every core algorithm is written in Python and NumPy
 
 ![Luma's live view: giving way to an oncoming car at a blind bend, next to a broken-down car](docs/live_view.png)
 
-*Luma's live view. Top left: the front camera with what she believes drawn on top (blue: her lane; boxes:
-what she tracks, with class, speed and distance). Right: the live map her lidar builds, her route and the
-safe path. Here she has pulled out round a broken-down car (orange, parked) at a blind bend, and waits for
-an oncoming car ("car or van", magenta) to move over.*
+
 
 ## About Luma
 
