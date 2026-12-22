@@ -14,6 +14,24 @@ what she tracks, with class, speed and distance). Right: the live map her lidar 
 safe path. Here she has pulled out round a broken-down car (orange, parked) at a blind bend, and waits for
 an oncoming car ("car or van", magenta) to move over.*
 
+## About Luma
+
+**What she is.** Luma is a self-driving car's software: everything between the sensors and the steering
+wheel. She is a sedan-sized car (4.7 x 1.85 m, front-wheel steering like a normal car) with a 360-degree
+lidar, wheel odometry and a front camera, developed in a ROS 2 + Gazebo simulation of a small town. The
+goal is a real vehicle: the same code will run on a 1/10-scale RC car with a Jetson computer, with a first
+live demo on a university campus.
+
+**What she does.** Given a destination, she drives there by herself:
+- works out where she is from her lidar (no GPS), and can map an unknown area on her own first;
+- plans a route through the road network and a drivable path, forwards or reversing;
+- sees other road users with her lidar, tells cars, vans, buses, trucks, motorcycles, cyclists and
+  pedestrians apart, and measures how fast each one moves;
+- predicts where each of them will be in the next seconds, and plans around that: she follows the
+  vehicle ahead, gives way, overtakes slow traffic and drives round parked obstacles, through the oncoming
+  lane when it is clear;
+- slows down and keeps extra room near pedestrians and cyclists, and brakes on her own in an emergency.
+
 ## What it does
 
 | | |
@@ -63,8 +81,23 @@ an oncoming car ("car or van", magenta) to move over.*
   a broken-down car at a blind bend, crates sticking into a lane, and traffic: a car, a van, a bus, a
   truck, a motorcycle, a cyclist and pedestrians who cross at random.
 
-## Roadmap
+## Project status
 
-Done: the open lot, mapping, roads (lane graph, local planner), traffic and prediction, the live view,
-every kind of road user. Next: multimodal prediction with a risk field and a time-to-collision safety
-governor; left- or right-hand traffic and junction rules; camera perception (YOLO); the RC car.
+**Done (all tested in closed-loop simulation):**
+- **Open area:** path planning with reversing, path following, lidar localization, emergency braking,
+  goals set by clicking on the map.
+- **Mapping:** she builds the map of an unknown area herself (SLAM + autonomous exploration), then drives
+  on it.
+- **Roads:** lane map and route planning, driving round obstacles in the lane, other traffic with tracking
+  and prediction, following, giving way, overtaking, a blind-bend rule.
+- **Live view:** a dashboard with her camera, the map she builds, her route and safe path, and every
+  tracked road user.
+- **Every kind of road user:** 7 international classes recognised by lidar, speeds measured to ~0.1 m/s,
+  per-class prediction, extra care for pedestrians and cyclists, a stress test with randomly moving road
+  users (0 at-fault contacts).
+
+**Next:**
+- Several possible futures per road user, a risk map, and a time-to-collision safety governor.
+- Driving on the left or the right as a setting, and right-of-way rules at junctions.
+- Camera perception with a trained detector (YOLO).
+- The RC car with a Jetson, and the live campus demo; later a highway pilot (60-100 km/h).
