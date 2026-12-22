@@ -26,6 +26,25 @@ an oncoming car ("car or van", magenta) to move over.*
 | **Prediction and behaviour** | Per-class prediction (along every lane branch, or a fan of directions for pedestrians); following (IDM), giving way in time, blind-bend rules; slower and more room near pedestrians and cyclists |
 | **Visualisation** | A live dashboard (camera overlays, live map, HUD) and RViz displays of the planned map, route, safe path and tracked objects |
 
+## Gallery
+
+![Luma at 14 km/h, the town's speed limit, heading into the crossroads past a waiting bus and a pedestrian](docs/chase_full_speed.png)
+*Luma at full speed (14 km/h, the town's limit) heading into the crossroads; a bus and a pedestrian wait at the corner.*
+
+![The same moment in her live view: GOING ROUND at 14.4 km/h, green safe path, the bus and the pedestrian tracked](docs/live_full_speed.png)
+*The same moment as she sees it: 14.4 km/h, her green safe path, the bus and the pedestrian tracked, a motorcycle behind her.*
+
+![From above: Luma passes a broken-down car through the oncoming lane at a blind bend while the red car waits](docs/drone_blind_bend.png)
+*From above: at the blind bend she passes a broken-down car (orange) through the oncoming lane; the red car waits for her.*
+
+![Straight down on the same moment](docs/top_blind_bend.png)
+*Straight down on the same moment.*
+
+![Luma edges past crates sticking into her lane while a bus passes the other way](docs/drone_crates.png)
+*She edges past crates sticking into her lane while a bus passes the other way.*
+
+*Pictures rendered from the closed-loop simulator: Luma's true position and the real traffic at that moment.*
+
 ## Results (closed-loop simulation)
 
 - Road tour through all 5 junctions with 9 road users of every type: arrives on every seed tested, 0
