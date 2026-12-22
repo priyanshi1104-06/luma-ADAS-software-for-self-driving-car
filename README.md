@@ -1,9 +1,7 @@
 # Luma: an autonomous driving stack
 
 Self-driving software for **Luma**, a sedan-sized car with Ackermann steering, in **ROS 2 + Gazebo**.
-Every core algorithm is written by hand in Python and NumPy: no navigation, SLAM or tracking libraries.
-The same code is meant to run on a 1/10-scale RC car with a Jetson, for a first live demo on a university
-campus.
+Every core algorithm is written by hand in Python and NumPy
 
 *This repository shows what Luma does; the source code is private and available on request.*
 
