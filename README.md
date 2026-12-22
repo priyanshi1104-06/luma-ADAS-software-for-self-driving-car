@@ -14,21 +14,21 @@ an oncoming car ("car or van", magenta) to move over.*
 
 ## About Luma
 
-**What she is.** Luma is a self-driving car's software: everything between the sensors and the steering
-wheel. She is a sedan-sized car (4.7 x 1.85 m, front-wheel steering like a normal car) with a 360-degree
+ Luma is a self-driving car's software: everything between the sensors and the steering
+wheel. It is a sedan-sized car (4.7 x 1.85 m, front-wheel steering like a normal car) with a 360-degree
 lidar, wheel odometry and a front camera, developed in a ROS 2 + Gazebo simulation of a small town. The
 goal is a real vehicle: the same code will run on a 1/10-scale RC car with a Jetson computer, with a first
 live demo on a university campus.
 
-**What she does.** Given a destination, she drives there by herself:
-- works out where she is from her lidar (no GPS), and can map an unknown area on her own first;
+**What it does.** Given a destination, it drives there by herself:
+- works out where it is from lidar (no GPS), and can map an unknown area on its own first;
 - plans a route through the road network and a drivable path, forwards or reversing;
-- sees other road users with her lidar, tells cars, vans, buses, trucks, motorcycles, cyclists and
+- sees other road users with  lidar, tells cars, vans, buses, trucks, motorcycles, cyclists and
   pedestrians apart, and measures how fast each one moves;
-- predicts where each of them will be in the next seconds, and plans around that: she follows the
+- predicts where each of them will be in the next seconds, and plans around that: it follows the
   vehicle ahead, gives way, overtakes slow traffic and drives round parked obstacles, through the oncoming
   lane when it is clear;
-- slows down and keeps extra room near pedestrians and cyclists, and brakes on her own in an emergency.
+- slows down and keeps extra room near pedestrians and cyclists, and brakes on its own in an emergency.
 
 ## What it does
 
@@ -37,7 +37,7 @@ live demo on a university campus.
 | **Planning** | Hybrid A* with reversing (open areas); A* over a lane graph (roads); a Frenet-frame local planner that drives round obstacles, out into the oncoming lane when it's clear in time, and overtakes slow vehicles |
 | **Control** | Pure Pursuit with cusps and reversing; a speed profile aware of the steering actuator's limits; automatic emergency braking on the swept braking arc |
 | **Localization** | Particle filter on lidar + wheel odometry (~0.1 m mean error), with lost detection |
-| **Mapping** | 2D lidar SLAM (coarse-to-fine scan matching, log-odds occupancy grid) and autonomous next-best-view exploration: she maps an unknown area by herself (< 0.1 m pose error) |
+| **Mapping** | 2D lidar SLAM (coarse-to-fine scan matching, log-odds occupancy grid) and autonomous next-best-view exploration: she maps an unknown area by itself (< 0.1 m pose error) |
 | **Perception** | Multi-object lidar tracking: clustering, point-to-surface ICP, manoeuvre-adaptive Kalman filter, occlusion reasoning; 7 international road-user classes (car, van, bus, truck, motorcycle, bicycle, pedestrian) from size, shape and speed: ~97% right class or class group, ~0.1 m/s speed error |
 | **Prediction and behaviour** | Per-class prediction (along every lane branch, or a fan of directions for pedestrians); following (IDM), giving way in time, blind-bend rules; slower and more room near pedestrians and cyclists |
 | **Visualisation** | A live dashboard (camera overlays, live map, HUD) and RViz displays of the planned map, route, safe path and tracked objects |
@@ -84,11 +84,11 @@ live demo on a university campus.
 **Done (all tested in closed-loop simulation):**
 - **Open area:** path planning with reversing, path following, lidar localization, emergency braking,
   goals set by clicking on the map.
-- **Mapping:** she builds the map of an unknown area herself (SLAM + autonomous exploration), then drives
+- **Mapping:** it builds the map of an unknown area itself (SLAM + autonomous exploration), then drives
   on it.
 - **Roads:** lane map and route planning, driving round obstacles in the lane, other traffic with tracking
   and prediction, following, giving way, overtaking, a blind-bend rule.
-- **Live view:** a dashboard with her camera, the map she builds, her route and safe path, and every
+- **Live view:** a dashboard with a camera, the map it builds,  route and safe path, and every
   tracked road user.
 - **Every kind of road user:** 7 international classes recognised by lidar, speeds measured to ~0.1 m/s,
   per-class prediction, extra care for pedestrians and cyclists, a stress test with randomly moving road
