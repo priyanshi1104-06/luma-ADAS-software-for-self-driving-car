@@ -25,6 +25,8 @@ live demo on a university campus.
 - predicts where each of them will be in the next seconds, and plans around that: it follows the
   vehicle ahead, gives way, overtakes slow traffic and drives round parked obstacles, through the oncoming
   lane when it is clear;
+- weighs how likely each of their possible moves is, keeps a map of where danger is likely in the next 3
+  seconds, and checks every speed command against the time left before a possible collision;
 - slows down and keeps extra room near pedestrians and cyclists, and brakes on its own in an emergency.
 
 ## What it does
@@ -36,8 +38,9 @@ live demo on a university campus.
 | **Localization** | Particle filter on lidar + wheel odometry (~0.1 m mean error), with lost detection |
 | **Mapping** | 2D lidar SLAM (coarse-to-fine scan matching, log-odds occupancy grid) and autonomous next-best-view exploration: she maps an unknown area by itself (< 0.1 m pose error) |
 | **Perception** | Multi-object lidar tracking: clustering, point-to-surface ICP, manoeuvre-adaptive Kalman filter, occlusion reasoning; 7 international road-user classes (car, van, bus, truck, motorcycle, bicycle, pedestrian) from size, shape and speed: ~97% right class or class group, ~0.1 m/s speed error |
-| **Prediction and behaviour** | Per-class prediction (along every lane branch, or a fan of directions for pedestrians); following (IDM), giving way in time, blind-bend rules; slower and more room near pedestrians and cyclists |
-| **Visualisation** | A live dashboard (camera overlays, live map, HUD) and RViz displays of the planned map, route, safe path and tracked objects |
+| **Prediction and behaviour** | Per-class multimodal prediction (along every lane branch, or a fan of directions for pedestrians), each future with a probability from the map and the motion seen; following (IDM), giving way in time, blind-bend rules; slower and more room near pedestrians and cyclists |
+| **Risk and safety** | A space-time risk field (where road users are likely to be in the next 3 s) used as a planning cost and a speed limit; an independent time-to-collision safety governor on every speed command; emergency braking on raw lidar as the last layer; every contact in the tests classified (at fault / rear-ended / hit while standing) |
+| **Visualisation** | A live dashboard (camera overlays, live map, risk field, HUD with time to collision) and RViz displays of the planned map, route, safe path, risk field and tracked objects |
 
 ## Gallery
 
@@ -61,9 +64,11 @@ live demo on a university campus.
 ## Results (closed-loop simulation)
 
 - Road tour through all 5 junctions with 9 road users of every type: arrives on every seed tested, 0
-  emergency brakes, >= 0.67 m from moving vehicles and >= 1.3 m from pedestrians while moving.
+  contacts, 0 emergency brakes, >= 0.87 m from moving vehicles and >= 1.3 m from pedestrians while moving.
 - Stress test with 10 road users moving at random (random size, heading and speed, sudden turns and stops):
   **0 at-fault contacts** over 8 seeds.
+- Predictions: once a vehicle starts turning, its likeliest predicted future is the one it follows in 82%
+  of cases; the safety governor steps in 3-9 times per 5-minute tour, each a real close call.
 - Every change is checked on several random seeds and against an exact regression of the open-lot tests.
 
 ![The road tour with traffic: driven path, planned routes, ways round obstacles, the other road users (purple); localization error, lane keeping and speed](docs/road_tour.png)
@@ -90,9 +95,10 @@ live demo on a university campus.
 - **Every kind of road user:** 7 international classes recognised by lidar, speeds measured to ~0.1 m/s,
   per-class prediction, extra care for pedestrians and cyclists, a stress test with randomly moving road
   users (0 at-fault contacts).
+- **Risk and safety:** several possible futures per road user, each with a probability; a space-time risk
+  map used in planning; a time-to-collision safety governor; every contact classified by who caused it.
 
 **Next:**
-- Several possible futures per road user, a risk map, and a time-to-collision safety governor.
 - Driving on the left or the right as a setting, and right-of-way rules at junctions.
 - Camera perception with a trained detector (YOLO).
 - The RC car with a Jetson, and the live campus demo; later a highway pilot (60-100 km/h).
